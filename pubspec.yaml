@@ -1,0 +1,93 @@
+name: pennora
+description: "Pennora: handwriting, PDF markup and study notes that stay on your device."
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  pdfrx: ^3.0.0
+  pdf: ^3.14.0
+  record: ^7.2.0
+  audioplayers: ^6.8.1
+  file_picker: ^13.6.3
+  image_picker: ^1.2.4
+  share_plus: ^13.3.1
+  path_provider: ^2.1.7
+  flutter_secure_storage: ^11.2.0
+  local_auth: ^3.0.4
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+  webview_flutter: ^4.14.1
+  video_player: ^2.14.1
+  archive: ^4.8.3
+  http: ^1.7.0
+  url_launcher: ^6.3.3
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+
+# The following section is specific to Flutter packages.
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/fonts/LICENSES.txt
+    - assets/fonts/SchibstedGrotesk_400Regular.ttf
+  fonts:
+    - family: Schibsted
+      fonts:
+        - asset: assets/fonts/SchibstedGrotesk_400Regular.ttf
+          weight: 400
+        - asset: assets/fonts/SchibstedGrotesk_500Medium.ttf
+          weight: 500
+        - asset: assets/fonts/SchibstedGrotesk_700Bold.ttf
+          weight: 700
+    - family: Caveat
+      fonts:
+        - asset: assets/fonts/Caveat_500Medium.ttf
+          weight: 400
+    - family: Kalam
+      fonts:
+        - asset: assets/fonts/Kalam_400Regular.ttf
+          weight: 400
+    - family: Patrick Hand
+      fonts:
+        - asset: assets/fonts/PatrickHand_400Regular.ttf
+          weight: 400
+    - family: Shadows Into Light
+      fonts:
+        - asset: assets/fonts/ShadowsIntoLight_400Regular.ttf
+          weight: 400
+    - family: Architects Daughter
+      fonts:
+        - asset: assets/fonts/ArchitectsDaughter_400Regular.ttf
+          weight: 400
+    - family: Gochi Hand
+      fonts:
+        - asset: assets/fonts/GochiHand_400Regular.ttf
+          weight: 400
+    - family: Homemade Apple
+      fonts:
+        - asset: assets/fonts/HomemadeApple_400Regular.ttf
+          weight: 400
+    - family: Permanent Marker
+      fonts:
+        - asset: assets/fonts/PermanentMarker_400Regular.ttf
+          weight: 400
+    - family: Lora
+      fonts:
+        - asset: assets/fonts/Lora_400Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Lora_700Bold.ttf
+          weight: 700
