@@ -400,7 +400,8 @@ class CoverArt extends StatelessWidget {
       child: Stack(fit: StackFit.expand, children: [
         ColoredBox(
           color: Colors.white,
-          child: Image.file(f, fit: BoxFit.cover, alignment: Alignment.topCenter, gaplessPlayback: true, errorBuilder: (_, _, _) => const SizedBox()),
+          // The file keeps its name, so only a new key makes a changed cover show.
+          child: Image.file(f, key: ValueKey(thumbs.value), fit: BoxFit.cover, alignment: Alignment.topCenter, gaplessPlayback: true, errorBuilder: (_, _, _) => const SizedBox()),
         ),
         if (k != null)
           Positioned(
