@@ -106,4 +106,16 @@ void main() {
     expect(t.rect.center.dy, closeTo(10, .001));
     expect(t.rect.width, 20);
   });
+
+  test('print letters stay on one line, separate lines stay apart', () {
+    List<Stroke> hello(double top) => [
+      for (final (a, b, c, d) in const [
+        (60, 0, 60, 70), (60, 35, 90, 35), (90, 0, 90, 70), (115, 0, 115, 70), (115, 0, 145, 0), (115, 35, 140, 35), (115, 70, 145, 70), //
+        (165, 0, 165, 70), (165, 70, 192, 70), (210, 0, 210, 70), (210, 70, 238, 70), (260, 0, 285, 0), (285, 0, 285, 70), (285, 70, 260, 70), (260, 70, 260, 0),
+      ])
+        Stroke('$top$a$b$c$d', 0, Float32List.fromList([a + .0, top + b, .5, c + .0, top + d, .5]), kind: PenKind.pen, color: 0xFF000000, width: 2),
+    ];
+    expect(inkLines(hello(0)), hasLength(1));
+    expect([for (final l in inkLines([...hello(100), ...hello(0), ...hello(200)])) l.length], [15, 15, 15]);
+  });
 }

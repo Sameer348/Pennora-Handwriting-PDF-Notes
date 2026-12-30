@@ -59,6 +59,7 @@ class Recorder extends ChangeNotifier {
       rethrow;
     }
     await Native.keepAwake(true);
+    await Native.recording(true);
     if (transcript) {
       _words = Native.speech().listen(_hear, onError: (_) {});
       transcribing = await Native.startSpeech(lang);
@@ -146,6 +147,7 @@ class Recorder extends ChangeNotifier {
         await _out!.close();
         _out = null;
       }
+      await Native.recording(false);
       await Native.keepAwake(false);
     }
   }

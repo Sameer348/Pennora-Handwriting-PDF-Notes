@@ -55,6 +55,7 @@ class NoteViewState extends State<NoteView> with WidgetsBindingObserver {
   bool get ready => _c != null;
   bool _broken = false;
   late NotePlayer player;
+  bool _playing = false;
   final _canvas = GlobalKey<CanvasViewState>();
   CanvasViewState get canvas => _canvas.currentState!;
 
@@ -94,6 +95,9 @@ class NoteViewState extends State<NoteView> with WidgetsBindingObserver {
       k.addListener(_redraw);
       k.onSaveFailed = _saveFailed;
       player = NotePlayer(k);
+      player.addListener(() {
+        if (_playing != (player.clip != null)) setState(() => _playing = !_playing);
+      });
       setState(() => _c = k);
       if (store[widget.id]?.kind == ItemKind.pdf && doc.pages.every((p) => p.els.isEmpty)) c.tool = Tool.hand;
       if (widget.record && c.doc.clips.isEmpty) unawaited(toggleRecording());
@@ -943,7 +947,7 @@ class NoteViewState extends State<NoteView> with WidgetsBindingObserver {
             onEditing: (b) => setState(() => _typing = b),
             ruler: ruler,
             zoomLocked: zoomLocked,
-            topInset: clean ? 0 : 60,
+            topInset: clean ? 0 : 60 + (_playing ? 60 : 0) + (recorder.active && _recordsHere ? 60 : 0),
           ),
         ),
         ?_selectionMenu(box.maxWidth, box.maxHeight),

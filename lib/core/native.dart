@@ -62,6 +62,11 @@ abstract final class Native {
 
   static Future<void> keepAwake(bool on) => _call<void>('keepAwake', on);
 
+  /// Lets a recording go on when the app is left (Android; iOS does so by itself).
+  static Future<void> recording(bool on) async {
+    if (Platform.isAndroid) await _call<void>('recording', on);
+  }
+
   /// Text spoken into 16 kHz mono samples that are passed to [feedSpeech].
   /// Each event is (text, final).
   static Stream<(String, bool)> speech() => _speech.receiveBroadcastStream().map((e) {

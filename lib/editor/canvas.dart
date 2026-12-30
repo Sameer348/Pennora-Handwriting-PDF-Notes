@@ -120,6 +120,15 @@ class CanvasViewState extends State<CanvasView> with SingleTickerProviderStateMi
   }
 
   @override
+  void didUpdateWidget(CanvasView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // A bar that opens at the top pushes the page down instead of covering it.
+    if (_ready && !infinite && oldWidget.topInset != widget.topInset) {
+      offset = _clamp(offset.dy >= oldWidget.topInset + 7 ? Offset(offset.dx, widget.topInset + 8) : offset);
+    }
+  }
+
+  @override
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_key);
     for (final k in _caches[this]?.values ?? const <_Cached>[]) {

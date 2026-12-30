@@ -45,6 +45,17 @@ class Draw extends StatelessWidget {
   Widget build(BuildContext context) => CustomPaint(painter: _Paint(f, id), size: Size.infinite);
 }
 
+/// A plain name for screen readers.
+String colorName(int color) {
+  final h = HSLColor.fromColor(Color(0xFF000000 | color)), l = h.lightness;
+  if (l > .96) return 'White';
+  if (l < .16) return 'Black';
+  final tone = l < .36 ? 'Dark ' : l > .8 ? 'Light ' : '';
+  if (h.saturation < .14) return '${tone}grey';
+  const names = [(14, 'red'), (42, 'orange'), (68, 'yellow'), (160, 'green'), (198, 'teal'), (250, 'blue'), (290, 'purple'), (340, 'pink'), (361, 'red')];
+  return '$tone${names.firstWhere((n) => h.hue < n.$1).$2}';
+}
+
 class ColorDot extends StatelessWidget {
   const ColorDot(this.color, {super.key, required this.on, required this.onTap, this.size = 34});
   final int color;
@@ -57,7 +68,7 @@ class ColorDot extends StatelessWidget {
     return Press(
       onTap: onTap,
       selected: on,
-      label: 'Colour ${(color & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}',
+      label: colorName(color),
       child: SizedBox.square(
         dimension: size + 10,
         child: Center(

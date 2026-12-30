@@ -91,6 +91,8 @@ Path centerPath(Stroke s) {
   }
   final e = s.point(n - 1);
   p.lineTo(e.dx, e.dy);
+  // Blended paint skips a path without height or width, so a perfectly straight marker line would not show.
+  if (s.kind == PenKind.highlighter) p.lineTo(e.dx + .05, e.dy + .05);
   return s.line == LineStyle.solid ? p : dash(p, s.line, s.width);
 }
 
@@ -332,12 +334,13 @@ List<List<Stroke>> inkLines(Iterable<Stroke> strokes) {
   final all = [for (final s in strokes) if (s.kind != PenKind.highlighter) s];
   if (all.isEmpty) return [];
   final heights = [for (final s in all) s.bounds.height]..sort();
-  final usual = math.max(heights[heights.length ~/ 2], 4.0);
+  // The taller strokes tell the letter size; print letters also have many flat bars.
+  final usual = math.max(heights[heights.length * 3 ~/ 4], 4.0);
   final lines = <(double, double, List<Stroke>)>[];
   for (final s in [...all]..sort((a, b) => a.bounds.center.dy.compareTo(b.bounds.center.dy))) {
     final y = s.bounds.center.dy, l = lines.lastOrNull;
     // Compare with the running middle of the line, so slanted writing stays together.
-    if (l != null && y - l.$1 < usual * 1.1) {
+    if (l != null && y - l.$1 < usual * .75) {
       final n = l.$3.length;
       lines.last = ((l.$1 * n + y) / (n + 1), l.$2, l.$3..add(s));
     } else {

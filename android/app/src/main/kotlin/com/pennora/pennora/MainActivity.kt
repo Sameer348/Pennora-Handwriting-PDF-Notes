@@ -22,6 +22,7 @@ import android.view.SurfaceView
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
+import androidx.core.content.ContextCompat
 import androidx.core.content.IntentCompat
 import com.google.mlkit.common.model.DownloadConditions
 import com.google.mlkit.common.model.RemoteModelManager
@@ -111,6 +112,14 @@ class MainActivity : FlutterFragmentActivity() {
                 "keepAwake" -> {
                     if (call.arguments as Boolean) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                    result.success(null)
+                }
+                "recording" -> {
+                    val service = Intent(this, RecordingService::class.java)
+                    // Recording itself goes on when Android refuses the service.
+                    runCatching {
+                        if (call.arguments as Boolean) ContextCompat.startForegroundService(this, service) else stopService(service)
+                    }
                     result.success(null)
                 }
                 "startSpeech" -> {
