@@ -215,18 +215,19 @@ Future<void> makeThumb(String id) async {
   }
 }
 
-/// Opens the system share sheet. On iPad it needs a place to point at.
-Future<void> share(BuildContext context, List<File> files, {String? text}) async {
+/// Opens the system share sheet; false when it was closed without sending. On iPad it needs a place to point at.
+Future<bool> share(BuildContext context, List<File> files, {String? text}) async {
   final box = context.findRenderObject();
   final at = box is RenderBox && box.hasSize ? box.localToGlobal(Offset.zero) & box.size : null;
   final size = MediaQuery.sizeOf(context);
-  await SharePlus.instance.share(ShareParams(
+  final r = await SharePlus.instance.share(ShareParams(
     files: files.isEmpty ? null : [for (final f in files) XFile(f.path)],
     text: text,
     sharePositionOrigin: at != null && at.width > 0 && at.height < size.height * .8
         ? at
         : Rect.fromCenter(center: size.center(Offset.zero), width: 2, height: 2),
   ));
+  return r.status != ShareResultStatus.dismissed;
 }
 
 /// Clears copies made for sharing and opening that are no longer needed.

@@ -45,8 +45,7 @@ class _SettingsPageState extends State<SettingsPage> {
     if (!mounted) return;
     if (f == null) return toast(context, 'The backup did not work. Free some space and try again.');
     // The share sheet reaches Files, Drive, iCloud Drive and other devices without loading the whole file into memory.
-    await share(context, [f]);
-    prefs.setNumber('backupAt', n.millisecondsSinceEpoch);
+    if (await share(context, [f])) prefs.setNumber('backupAt', n.millisecondsSinceEpoch);
   }
 
   Future<void> _restore() async {
