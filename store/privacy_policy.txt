@@ -1,0 +1,47 @@
+Pennora: Privacy Policy
+Last updated: 30 December 2026
+
+In short
+Pennora has no account, no ads and no tracking. Your notes stay on your device. We do not run a server and never receive your notes.
+
+What is stored on your device
+Notes, drawings, imported PDFs and pictures, voice recordings and their text, flashcards, study times and settings are kept in the private storage of the app. They are removed when you delete them and empty the trash, or when you delete the app.
+
+Microphone
+Used only while you record. The recording is saved in your note.
+
+Speech to text
+If live text is on, the sound goes to the speech recognition of your phone while you record. Depending on your phone and language this works on the device, or the sound is handled by Apple or Google under their own privacy policies. You can turn live text off in Settings and still record.
+
+Camera and photos
+Used only when you add a picture. Only the pictures you choose are copied into the note.
+
+Reading handwriting, pictures and PDFs
+This happens on your device so that you can search your notes and turn writing into text. The results stay with your notes.
+
+Google ML Kit (Android)
+On Android, Pennora uses Google ML Kit to read handwriting and pictures and to translate. Your content is processed on the device. ML Kit downloads language models from Google, and may send Google technical data such as device model, app version, an installation number and performance figures to keep the service working.
+
+Translation (iOS)
+On iPhone and iPad, translation uses the translation sheet of Apple and is covered by the privacy policy of Apple.
+
+Ask AI (optional)
+The helper works only after you add your own Claude API key and agree. When you ask something, your question and the pages, pictures or text you choose to share are sent from your device directly to Anthropic, which processes them under its own terms and privacy policy. The key is kept in the secure storage of your device. We do not see your key, your questions or the answers. Remove the key in Settings to turn the helper off.
+
+Web pages and links
+If you open a web page beside a note or tap a link, that website receives your request like in any browser and has its own privacy policy.
+
+Sharing and backups
+Exports and backups go only where you send them. A backup file is not encrypted, so keep it in a safe place.
+
+App lock and reminders
+The app lock uses the screen lock of your device. We never receive your fingerprint, face or passcode. Reminders are scheduled on the device.
+
+Children
+Pennora is a general tool for notes and study. It does not knowingly collect personal data from anyone, including children.
+
+Your choices
+You can take back every permission in the settings of your phone, delete single notes, or delete everything by removing the app.
+
+Changes and contact
+If this policy changes, the new text appears in the app with a new date. For questions write to the developer address shown on the store page of Pennora.

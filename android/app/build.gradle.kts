@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.pennora.pennora"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37 // needed by flutter_local_notifications
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

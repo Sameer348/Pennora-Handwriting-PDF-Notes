@@ -1,0 +1,36 @@
+@font-face{font-family:Schibsted;src:url(SchibstedGrotesk_400Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Schibsted;src:url(SchibstedGrotesk_700Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:Caveat;src:url(Caveat_500Medium.ttf);font-display:swap}
+:root{--ink:#0b5f5c;--glow:#ffcb3d;--text:#152021;--soft:#4b5b5c;--page:#fdfdfb;--line:#c9dcec}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 Schibsted,system-ui,sans-serif;color:var(--text);background:var(--page)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--ink)}
+a:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+header,main,footer{max-width:1080px;margin:auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+.logo{display:flex;gap:10px;align-items:center;font-weight:700;text-decoration:none;color:var(--text)}
+.logo img{border-radius:9px}
+h1,h2{line-height:1.12;text-wrap:balance}
+/* The hero is a ruled sheet with a margin line. */
+.sheet{background:linear-gradient(90deg,transparent 0 min(6vw,72px),#e9a3a3 0 calc(min(6vw,72px) + 1.5px),transparent 0),repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px),#fff;border-block:1px solid var(--line)}
+.hero{max-width:1080px;margin:auto;padding:72px 24px 0 max(24px,calc(min(6vw,72px) + 20px));display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+.hero>div{padding-bottom:72px}
+.hero h1{font:500 clamp(54px,9vw,104px)/.92 Caveat,cursive;color:var(--ink);margin:0 0 20px}
+.hero mark{background:linear-gradient(transparent 48%,var(--glow) 48% 88%,transparent 88%);color:inherit}
+.hero p{max-width:34em;background:#fff;margin:0}
+.device{border:9px solid #152021;border-bottom:0;border-radius:40px 40px 0 0;overflow:hidden;max-width:330px;margin:auto;box-shadow:0 20px 60px #0b5f5c33}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px 48px;padding:64px 0}
+.row h2{font-size:22px;margin:20px 0 4px}
+.row p{margin:0;color:var(--soft)}
+.wide{background:var(--ink);color:#fff}
+.wide div{max-width:1080px;margin:auto;padding:56px 24px}
+.wide h2{font-size:34px;margin:0 0 10px}
+.wide p{max-width:40em;margin:0}
+footer{padding-top:32px;padding-bottom:48px;display:flex;gap:24px}
+.text main{max-width:720px;padding-bottom:40px}
+.text h1{font-size:40px;margin-bottom:4px}
+.text h2{font-size:20px;margin:32px 0 4px}
+.text p{margin:0}
+.date{color:var(--soft)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero>div{padding-bottom:0}}

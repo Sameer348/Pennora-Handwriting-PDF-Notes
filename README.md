@@ -1,17 +1,30 @@
-# pennora
+# Pennora: Handwriting & PDF Notes
 
-A new Flutter project.
+A notebook for Android, iPhone and iPad: handwriting, PDF markup, lecture recording with synced notes, flashcards, planners and an endless whiteboard. Everything stays on the device. No account, no ads, no tracking.
 
-## Getting Started
+ID on both platforms: `com.pennora.handwritingnotes.pdfeditor`
 
-This project is a starting point for a Flutter application.
+## Layout
 
-A few resources to get you started if this is your first Flutter project:
+| Folder | What is in it |
+| --- | --- |
+| `lib/core` | notes format, storage, ink, painting, PDF export, recording, AI client, platform bridge |
+| `lib/editor` | canvas, tools, sheets, tabs and split view |
+| `lib/home`, `lib/study`, `lib/settings` | library and templates, flashcards and timer, settings and legal texts |
+| `tool` | app icon, store pictures, and a build that uses itself for checks (`autoplay.dart`) |
+| `store`, `docs` | store texts and pictures, website with privacy policy |
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Run and test
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```
+flutter run
+flutter test
+```
+
+`gh workflow run build.yml` builds everything on GitHub Actions and lets the app use itself on an Android emulator, an iPhone and an iPad, with pictures of every step.
+
+After changing `lib/settings/legal.dart`, run `UPDATE=1 flutter test test/legal_test.dart` so the website and the store text stay the same as the app.
+
+## Release
+
+Cloud builds are not signed for the store. The Android bundle is signed on the developer's computer with the upload key, which is never in this repository. The iOS build is archived and signed in Xcode.
