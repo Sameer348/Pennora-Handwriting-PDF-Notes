@@ -84,7 +84,7 @@ Questionnaire category: utility, productivity. All answers **No**, except: the a
 - App access: all functions work without a login. Ask AI needs the person's own Claude key, note this for reviewers
 - Target audience: 13 and older
 - Generative AI: yes, optional helper; every answer has a report flag
-- Permissions: microphone (recording), notifications (reminders), biometric (app lock), internet (web pane, model download, Ask AI)
+- Permissions: microphone (recording), foreground service of type microphone (Play Console asks for a declaration: "The user presses Record to record a lecture; the recording goes on while another app is open, a notification shows it", with a short screen video), exact alarms (reminders at the chosen time), notifications (reminders), biometric (app lock), internet (web pane, model download, Ask AI)
 
 ## Countries
 All countries and regions **except mainland China**.

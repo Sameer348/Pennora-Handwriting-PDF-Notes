@@ -63,6 +63,14 @@ Future<void> startReminders() async {
 
 int _slot(String id) => id.codeUnits.fold(7, (h, c) => (h * 31 + c) & 0x3FFFFFFF);
 
+/// Android 14 and newer may ring some minutes late unless the person allows exact alarms.
+Future<bool> exactReminders() async =>
+    Platform.isIOS ||
+    (await _notes
+            .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+            ?.canScheduleExactNotifications() ??
+        false);
+
 /// Returns false when notifications are not allowed.
 Future<bool> remind(Item i, DateTime at) async {
   await _readyNotes((id) => openFromReminder(id));
@@ -84,7 +92,7 @@ Future<bool> remind(Item i, DateTime at) async {
       android: AndroidNotificationDetails('reminders', 'Note reminders', importance: Importance.high, priority: Priority.high),
       iOS: DarwinNotificationDetails(),
     ),
-    androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+    androidScheduleMode: await exactReminders() ? AndroidScheduleMode.exactAllowWhileIdle : AndroidScheduleMode.inexactAllowWhileIdle,
   );
   await store.update(store[i.id]!.copy(remind: at.millisecondsSinceEpoch));
   return true;

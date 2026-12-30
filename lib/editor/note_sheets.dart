@@ -646,6 +646,6 @@ Future<void> pickReminder(BuildContext context, Item i) async {
   if (t == null || !context.mounted) return;
   final at = DateTime(d.year, d.month, d.day, t.hour, t.minute);
   if (!at.isAfter(DateTime.now())) return toast(context, 'That time has already passed.');
-  final ok = await remind(store[i.id]!, at);
-  if (context.mounted) toast(context, ok ? 'Reminder set for ${ago(at.millisecondsSinceEpoch)}' : 'Allow notifications for Pennora in your phone settings.');
+  final ok = await remind(store[i.id]!, at), exact = ok && await exactReminders();
+  if (context.mounted) toast(context, ok ? 'Reminder set for ${exact ? '' : 'about '}${ago(at.millisecondsSinceEpoch)}' : 'Allow notifications for Pennora in your phone settings.');
 }
