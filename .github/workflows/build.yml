@@ -29,7 +29,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
       - run: git clone -q --depth 1 -b $FLUTTER https://github.com/flutter/flutter ~/flutter && echo ~/flutter/bin >> $GITHUB_PATH
-      - run: flutter build apk --release && flutter build appbundle --release
+      - run: flutter build apk --release --target-platform android-arm,android-arm64 && flutter build appbundle --release
       - uses: actions/upload-artifact@v4
         with: {name: apk, path: build/app/outputs/flutter-apk/app-release.apk}
       - uses: actions/upload-artifact@v4
@@ -59,7 +59,7 @@ jobs:
         with: {name: android-test, path: shots}
   ios:
     if: contains(fromJSON('["all","ios"]'), inputs.only)
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - run: git clone -q --depth 1 -b $FLUTTER https://github.com/flutter/flutter ~/flutter && echo ~/flutter/bin >> $GITHUB_PATH
@@ -73,7 +73,7 @@ jobs:
   # Unsigned app for a real iPhone; it is signed on the developer's own Mac.
   ios-device:
     if: contains(fromJSON('["all","ios-device"]'), inputs.only)
-    runs-on: macos-15
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - run: git clone -q --depth 1 -b $FLUTTER https://github.com/flutter/flutter ~/flutter && echo ~/flutter/bin >> $GITHUB_PATH
