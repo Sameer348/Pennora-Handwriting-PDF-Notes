@@ -182,6 +182,19 @@ void main() {
     await settle(t);
     expect(dueIn(store.cards), 2);
   });
+
+  testWidgets('a note in the trash can be brought back from its menu', (t) async {
+    await show(t, const TrashPage(), phone);
+    final id = store.items.firstWhere((i) => !i.isFolder && i.deleted == 0).id;
+    await t.runAsync(() => store.trashItems([id]));
+    await settle(t);
+    await t.tap(find.byIcon(Icons.more_vert_rounded).first);
+    await settle(t);
+    expect(find.text('Delete for good'), findsOneWidget);
+    await t.tap(find.text('Bring back'));
+    await settle(t);
+    expect(store[id]!.deleted, 0);
+  });
 }
 
 class _Late extends StatelessWidget {

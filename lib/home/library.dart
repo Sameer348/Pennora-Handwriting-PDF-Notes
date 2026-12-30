@@ -594,6 +594,21 @@ class _SearchPageState extends State<SearchPage> {
 class TrashPage extends StatelessWidget {
   const TrashPage({super.key});
 
+  Future<void> _choose(BuildContext context, Item i) async {
+    final back = await sheet<bool>(
+      context,
+      Builder(
+        builder: (context) => ListView(shrinkWrap: true, padding: const EdgeInsets.only(bottom: 20), children: [
+          SheetTitle(i.name),
+          ListTile(leading: const Icon(Icons.restore_rounded), title: const Text('Bring back'), onTap: () => Navigator.pop(context, true)),
+          ListTile(leading: const Icon(Icons.delete_forever_rounded), title: const Text('Delete for good'), onTap: () => Navigator.pop(context, false)),
+        ]),
+      ),
+    );
+    if (back == true) await store.restore(i.id);
+    if (back == false && context.mounted) await _purge(context, [i]);
+  }
+
   Future<void> _purge(BuildContext context, List<Item> l) async {
     if (await confirm(context, l.length == 1 ? 'Delete "${l.first.name}"?' : 'Delete ${l.length} items?', 'This cannot be undone.', 'Delete')) {
       await store.purge([for (final i in l) i.id]);
@@ -614,10 +629,8 @@ class TrashPage extends StatelessWidget {
                 for (final i in l)
                   ItemRow(i,
                       sub: Text('Deleted ${ago(i.deleted)}'),
-                      onTap: () async {
-                        if (await confirm(context, 'Bring back "${i.name}"?', 'It goes back to where it was.', 'Bring back')) await store.restore(i.id);
-                      },
-                      onMenu: () => _purge(context, [i])),
+                      onTap: () => _choose(context, i),
+                      onMenu: () => _choose(context, i)),
               ]),
       );
     },
