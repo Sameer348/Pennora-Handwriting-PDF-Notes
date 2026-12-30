@@ -94,6 +94,9 @@ class _AiChatState extends State<AiChat> {
   late final List<Turn> turns = _kept[widget.source.noteId] ??= [];
   final _text = TextEditingController(), _scroll = ScrollController();
   StreamSubscription<String>? _run;
+
+  /// The answer that is coming in right now.
+  Turn? _answer;
   bool? ready;
   bool busy = false;
   String? error;
@@ -120,7 +123,7 @@ class _AiChatState extends State<AiChat> {
   void dispose() {
     _run?.cancel();
     // A half answer is of no use as history.
-    if (busy) turns.removeRange(turns.length - 2, turns.length);
+    if (_answer != null) turns.removeRange(turns.length - 2, turns.length);
     _text.dispose();
     _scroll.dispose();
     super.dispose();
@@ -137,11 +140,23 @@ class _AiChatState extends State<AiChat> {
       busy = true;
       error = null;
     });
-    final got = await widget.source.read(what);
+    final ({List<Picture> images, String text}) got;
+    try {
+      got = await widget.source.read(what);
+    } on Object {
+      if (mounted) {
+        setState(() {
+          busy = false;
+          error = 'The page could not be read. Try again.';
+        });
+      }
+      return;
+    }
     if (!mounted) return;
     final extra = [if (_extra.isNotEmpty) _extra, if (got.text.isNotEmpty) got.text].join('\n\n');
     _text.clear();
     final mine = Turn(true, q.trim(), images: got.images, context: extra), answer = Turn(false, '');
+    _answer = answer;
     setState(() => turns.addAll([mine, answer]));
     _down();
     _run = ai.ask(turns.sublist(0, turns.length - 1), model: model).listen(
@@ -151,6 +166,7 @@ class _AiChatState extends State<AiChat> {
       },
       onError: (Object e) {
         setState(() {
+          _answer = null;
           busy = false;
           error = e is AiError ? e.message : 'Something went wrong. Try again.';
           turns.removeRange(turns.length - 2, turns.length);
@@ -158,6 +174,7 @@ class _AiChatState extends State<AiChat> {
         });
       },
       onDone: () => setState(() {
+        _answer = null;
         busy = false;
         _extra = '';
         // Later questions build on this one, the pages need not be sent twice.
@@ -174,6 +191,7 @@ class _AiChatState extends State<AiChat> {
   void _stop() {
     _run?.cancel();
     setState(() {
+      _answer = null;
       busy = false;
       if (turns.last.text.isEmpty) turns.removeRange(turns.length - 2, turns.length);
     });
@@ -198,6 +216,8 @@ class _AiChatState extends State<AiChat> {
       if (mounted) toast(context, l.isEmpty ? 'Nothing here to make cards from' : '${l.length} cards added to "${widget.source.name}"');
     } on AiError catch (e) {
       if (mounted) setState(() => error = e.message);
+    } on Object {
+      if (mounted) setState(() => error = 'The page could not be read. Try again.');
     } finally {
       if (mounted) setState(() => busy = false);
     }

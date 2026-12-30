@@ -12,6 +12,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
+import android.os.SystemClock
 import android.provider.OpenableColumns
 import android.speech.RecognitionListener
 import android.speech.RecognizerIntent
@@ -239,9 +240,11 @@ class MainActivity : FlutterFragmentActivity() {
         private val writer = Executors.newSingleThreadExecutor()
         private var running = true
         private var failures = 0
+        private var began = 0L
 
         fun start() {
             if (!running) return
+            began = SystemClock.elapsedRealtime()
             val ends = ParcelFileDescriptor.createPipe()
             pipe = ParcelFileDescriptor.AutoCloseOutputStream(ends[1])
             recognizer = (if (SpeechRecognizer.isOnDeviceRecognitionAvailable(this@MainActivity))
@@ -296,7 +299,11 @@ class MainActivity : FlutterFragmentActivity() {
 
         override fun onPartialResults(b: Bundle?) = send(b, false)
         override fun onResults(b: Bundle?) { send(b, true); again() }
-        override fun onError(error: Int) { if (++failures < 20) again() else running = false }
+        override fun onError(error: Int) {
+            // Silence also ends in an error; only quick failures in a row mean that it does not work.
+            if (SystemClock.elapsedRealtime() - began > 2000) failures = 0
+            if (++failures < 20) again() else running = false
+        }
         override fun onReadyForSpeech(b: Bundle?) {}
         override fun onBeginningOfSpeech() {}
         override fun onRmsChanged(v: Float) {}

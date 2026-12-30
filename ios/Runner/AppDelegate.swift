@@ -190,7 +190,7 @@ final class NativeBridge: NSObject, FlutterStreamHandler, UIPencilInteractionDel
   private func nextRound() {
     guard let recognizer else { return }
     round += 1
-    let mine = round
+    let mine = round, began = Date()
     let req = SFSpeechAudioBufferRecognitionRequest()
     req.shouldReportPartialResults = true
     req.addsPunctuation = true
@@ -208,7 +208,8 @@ final class NativeBridge: NSObject, FlutterStreamHandler, UIPencilInteractionDel
           }
         }
         if error != nil || found?.isFinal == true {
-          if error != nil { self.failures += 1 }
+          // Silence also ends in an error; only quick failures in a row mean that it does not work.
+          if error != nil { self.failures = Date().timeIntervalSince(began) > 2 ? 1 : self.failures + 1 }
           if self.failures < 20 {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { if mine == self.round { self.nextRound() } }
           }

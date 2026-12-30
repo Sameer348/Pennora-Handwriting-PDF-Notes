@@ -85,6 +85,8 @@ class NoteController extends ChangeNotifier {
   /// While a recording plays, ink written later than this is faded.
   int? playhead;
 
+  /// Called when saving by itself did not work. The changes stay here and are tried again.
+  void Function()? onSaveFailed;
   Timer? _saver;
   bool _dirty = false;
 
@@ -98,7 +100,7 @@ class NoteController extends ChangeNotifier {
     _doc = next;
     _dirty = true;
     _saver?.cancel();
-    _saver = Timer(const Duration(seconds: 2), save);
+    _saver = Timer(const Duration(seconds: 2), () => save().catchError((Object _) => onSaveFailed?.call()));
     notifyListeners();
   }
 

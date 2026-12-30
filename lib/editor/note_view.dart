@@ -92,6 +92,7 @@ class NoteViewState extends State<NoteView> with WidgetsBindingObserver {
       final k = NoteController(store, widget.id, doc);
       k.recordingAt = () => recorder.active && !recorder.paused && _recordsHere ? recorder.ms : -1;
       k.addListener(_redraw);
+      k.onSaveFailed = _saveFailed;
       player = NotePlayer(k);
       setState(() => _c = k);
       if (store[widget.id]?.kind == ItemKind.pdf && doc.pages.every((p) => p.els.isEmpty)) c.tool = Tool.hand;
@@ -112,22 +113,31 @@ class NoteViewState extends State<NoteView> with WidgetsBindingObserver {
     if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) _save();
   }
 
-  Future<void> _save() async {
-    if (_c == null) return;
+  void _saveFailed() {
+    if (mounted) toast(context, 'Could not save. Free some space on this device, your changes are still here.');
+  }
+
+  Future<bool> _save() async {
+    if (_c == null) return true;
     try {
       _canvas.currentState?.endText();
       await c.save();
     } on Object catch (e) {
       debugPrint('save: $e');
-      if (mounted) toast(context, 'Could not save. Free some space on this device, your changes are still here.');
+      _saveFailed();
+      return false;
     }
+    return true;
   }
 
-  /// Ends typing and recording and writes everything. Call before closing.
-  Future<void> finish() async {
-    if (_c == null) return;
+  /// Ends typing and recording and writes everything. Call before closing; false means keep the note open.
+  Future<bool> finish() async {
+    if (_c == null) return true;
     if (_recordsHere && recorder.active) await stopRecording();
-    await _save();
+    if (await _save()) return true;
+    return mounted &&
+        await confirm(context, 'Close without saving?',
+            'The last changes could not be saved, most likely because this device is full. Free some space and try again to keep them.', 'Close');
   }
 
   @override

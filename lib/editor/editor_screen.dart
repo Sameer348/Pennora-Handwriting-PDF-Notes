@@ -44,9 +44,9 @@ class _EditorScreenState extends State<EditorScreen> {
   /// Shows [id] in the main pane. A note is never open twice, two copies would overwrite each other.
   Future<void> _show(String id) async {
     if (id == now) return;
-    await _main.currentState?.finish();
+    if (await _main.currentState?.finish() == false) return;
     if (side == Side.note && sideNote == id) {
-      await _second.currentState?.finish();
+      if (await _second.currentState?.finish() == false) return;
       side = null;
     }
     if (!mounted) return;
@@ -74,7 +74,7 @@ class _EditorScreenState extends State<EditorScreen> {
     if (s == Side.note) {
       final n = await pickNote(context, 'Open beside', not: {now});
       if (n == null || !mounted) return;
-      if (side == Side.note) await _second.currentState?.finish();
+      if (side == Side.note && await _second.currentState?.finish() == false) return;
       sideNote = n.id;
       tabs.remove(n.id);
     }
@@ -87,16 +87,16 @@ class _EditorScreenState extends State<EditorScreen> {
   }
 
   Future<void> _closeSide() async {
-    if (side == Side.note) await _second.currentState?.finish();
+    if (side == Side.note && await _second.currentState?.finish() == false) return;
     if (mounted) setState(() => side = null);
   }
 
   Future<void> _leave() async {
     if (_leaving) return;
     _leaving = true;
-    await _main.currentState?.finish();
-    await _second.currentState?.finish();
-    if (mounted) Navigator.pop(context);
+    final ok = await _main.currentState?.finish() != false && await _second.currentState?.finish() != false;
+    _leaving = false;
+    if (ok && mounted) Navigator.pop(context);
   }
 
   Future<void> _capture(Uint8List? png) async {
@@ -112,7 +112,7 @@ class _EditorScreenState extends State<EditorScreen> {
         id: sideNote,
         onOpen: (id) async {
           if (id == now) return;
-          await _second.currentState?.finish();
+          if (await _second.currentState?.finish() == false) return;
           if (mounted) {
             setState(() {
               tabs.remove(id);
