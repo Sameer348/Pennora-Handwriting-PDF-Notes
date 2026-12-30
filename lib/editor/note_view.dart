@@ -99,7 +99,10 @@ class NoteViewState extends State<NoteView> with WidgetsBindingObserver {
         if (_playing != (player.clip != null)) setState(() => _playing = !_playing);
       });
       setState(() => _c = k);
-      if (store[widget.id]?.kind == ItemKind.pdf && doc.pages.every((p) => p.els.isEmpty)) c.tool = Tool.hand;
+      // Planners are found by tapping months and days, which a pen would only mark.
+      if (doc.pages.first.paper.startsWith('p-') || store[widget.id]?.kind == ItemKind.pdf && doc.pages.every((p) => p.els.isEmpty)) {
+        c.tool = Tool.hand;
+      }
       if (widget.record && c.doc.clips.isEmpty) unawaited(toggleRecording());
       if (widget.page case final p?) {
         WidgetsBinding.instance.addPostFrameCallback((_) => goTo(p));

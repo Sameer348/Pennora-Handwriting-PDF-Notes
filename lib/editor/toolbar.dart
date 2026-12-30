@@ -62,7 +62,7 @@ class PenArt extends StatelessWidget {
 void _pen(Canvas c, Size s, PenPreset p, bool dark) {
   final x = s.width / 2, color = Color(p.color);
   final (Color body, Color neck) = switch (p.kind) {
-    PenKind.pen => (const Color(0xFF26373A), const Color(0xFFC9A24B)),
+    PenKind.pen => (Color(dark ? 0xFF5F7C80 : 0xFF26373A), const Color(0xFFC9A24B)),
     PenKind.ballpoint => (const Color(0xFFF4F6F6), const Color(0xFFB4BEC0)),
     PenKind.technical => (const Color(0xFF8D9A9D), const Color(0xFFDDE3E4)),
     PenKind.pencil => (const Color(0xFFF2B632), const Color(0xFFEBCFA3)),
