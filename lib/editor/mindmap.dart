@@ -34,7 +34,7 @@ List<El> mindMap(String text, Offset center, int layer) {
     final w = math.min(depth == 0 ? 220.0 : 170.0, s.length * size * .62 + 26);
     final b = fitText(Box(newId(), layer, Rect.fromLTWH(0, 0, w, 10),
         kind: BoxKind.text, data: s, size: size, bold: depth < 2, align: 1, color: depth == 0 ? 0xFFFFFFFF : 0xFF152021,
-        fill: depth == 0 ? 0xFF0B5F5C : Color(color).withValues(alpha: depth == 1 ? .26 : .12).toARGB32()));
+        fill: depth == 0 ? 0xFF0B5F5C : Color.lerp(const Color(0xFFFFFFFF), Color(color), depth == 1 ? .28 : .13)!.toARGB32()));
     return b.copy(rect: Rect.fromCenter(center: at, width: b.rect.width, height: b.rect.height));
   }
 

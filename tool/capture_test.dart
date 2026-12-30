@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pennora/core/model.dart' hide Clip;
 import 'package:pennora/core/model.dart' as m show Clip;
@@ -29,6 +30,9 @@ import '../test/screens_test.dart' show loadFonts;
 void main() {
   setUpAll(() async {
     final b = TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
+    AndroidFlutterLocalNotificationsPlugin.registerWith();
+    b.setMockMethodCallHandler(const MethodChannel('dexterous.com/flutter/local_notifications'), (c) async => c.method == 'initialize' ? true : null);
+    b.setMockMethodCallHandler(const MethodChannel('flutter_timezone'), (_) async => 'UTC');
     for (final c in ['pennora/native', 'xyz.luan/audioplayers', 'xyz.luan/audioplayers.global']) {
       b.setMockMethodCallHandler(MethodChannel(c), (call) async {
         final id = call.arguments is Map ? (call.arguments as Map)['playerId'] : null;
@@ -105,7 +109,7 @@ void main() {
 
       await show(const SearchPage());
       await t.enterText(find.byType(TextField), 'plants');
-      await settle();
+      await settle(12);
       await shot('search');
 
       await show(ReviewPage([for (final c in store.cards) if (c.deck == 'Biology') c]));
@@ -143,9 +147,11 @@ void main() {
       await t.pumpWidget(const SizedBox());
 
       await show(EditorScreen(ids['Map']!));
+      await settle(14);
       view = t.state<NoteViewState>(find.byType(NoteView));
       await shot('map');
       await show(EditorScreen(ids['Planner']!));
+      await settle(25);
       await shot('planner');
       view = t.state<NoteViewState>(find.byType(NoteView));
       view.goTo(view.c.doc.pages[1].id);

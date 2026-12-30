@@ -70,7 +70,7 @@ Future<Map<String, String>> fill() async {
       kind: ItemKind.board,
       pages: [
         NotePage(newId(), a4, paper: 'dots', infinite: true, els: mindMap(
-            'City gardens\n  Why\n    Cooler streets\n    More birds\n  Where\n    Roofs\n    Old car parks\n  Who pays\n    The city\n    Neighbours\n  Problems\n    Water\n    Shade', Offset.zero, 0)),
+            'City gardens\n  Why\n    Cooler streets\n    More birds\n    Fresh food\n  Where\n    Roofs\n    Old car parks\n    School yards\n  Look at\n    Paris\n    Singapore\n  Who pays\n    The city\n    Neighbours\n    Shops\n  Problems\n    Water\n    Shade\n    Winter\n  Next step\n    Ask Mina\n    Draw a map', Offset.zero, 0)),
       ]));
   await add('Planner', newPlanner(2027, days: false));
   await add('Lab', newNote(name: 'Lab, week 4', color: 5, parent: ids['Biology']!, pages: [biology()]));

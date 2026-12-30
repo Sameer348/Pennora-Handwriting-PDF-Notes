@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -189,7 +190,12 @@ Future<void> makeThumb(String id) async {
   final assets = Assets((n) => store.file(id, n));
   try {
     final doc = await store.open(id), p = doc.pages.first;
-    final r = p.infinite && p.els.isEmpty ? const Rect.fromLTWH(0, 0, 400, 520) : p.content;
+    var r = p.infinite && p.els.isEmpty ? const Rect.fromLTWH(0, 0, 400, 520) : p.content;
+    if (p.infinite) {
+      // A whole board in the shape of a cover, so nothing is cut off.
+      final b = r.inflate(24), w = math.max(b.width, b.height / 1.3);
+      r = Rect.fromCenter(center: b.center, width: w, height: w * 1.3);
+    }
     final f = thumbOf(id);
     await f.writeAsBytes(await pngOf(await pageImage(p, doc.layers, assets, scale: 420 / r.width, area: r)));
     await FileImage(f).evict();
