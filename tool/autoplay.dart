@@ -1,6 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter/gestures.dart';
@@ -152,7 +153,46 @@ Future<void> main() async {
     timer.stop();
     return true;
   });
+  await check('sound is recorded', () async {
+    final f = store.file(c.id, 'try.wav');
+    if (!await recorder.start(f, lang: 'en-US', transcript: false)) return 'microphone not allowed here';
+    await wait(4);
+    final k = await recorder.stop('try');
+    return k.ms > 1500 && (f.lengthSync() - 44 - k.ms * 32).abs() < 64 ? '${k.ms} ms' : false;
+  });
+  await check('handwriting is read', () async {
+    if (!await Native.getInkModel('en-US')) return 'model not available here';
+    Stroke line(List<double> p) => Stroke(newId(), 0, Float32List.fromList([
+          for (var i = 0; i + 3 < p.length; i += 2)
+            for (var t = 0; t < 12; t++) ...[p[i] + (p[i + 2] - p[i]) * t / 11, p[i + 1] + (p[i + 3] - p[i + 1]) * t / 11, .5],
+        ]), kind: PenKind.pen, color: 0xFF000000, width: 3);
+    final a = Assets((n) => store.file(c.id, n));
+    final t = await readStrokes([
+      line([10, 10, 10, 70]), line([10, 40, 40, 40]), line([40, 10, 40, 70]), // H
+      line([60, 10, 60, 70, 90, 70]), line([60, 10, 90, 10]), line([60, 40, 85, 40]), // E
+      line([105, 10, 105, 70, 135, 70]), line([150, 10, 150, 70, 180, 70]), // L L
+      line([210, 10, 196, 25, 192, 40, 196, 56, 210, 70, 226, 56, 230, 40, 226, 25, 210, 10]), // O
+    ], 'en-US', a);
+    a.dispose();
+    return t.toLowerCase().replaceAll('0', 'o').contains('hello') ? t : throw 'read "$t"';
+  });
+  if (Platform.isAndroid) {
+    await check('text is translated', () async {
+      final t = await Native.translate('Good morning, my friend', 'es-ES');
+      return t != null && t.toLowerCase().contains('amigo') ? t : throw 'got "$t"';
+    });
+    await check('a reminder is set and removed', () async {
+      final i = store[c.id]!;
+      if (!await remind(i, DateTime.now().add(const Duration(hours: 1)))) return false;
+      final set = store[c.id]!.remind > 0;
+      await forget(i);
+      return set && store[c.id]!.remind == 0;
+    });
+  }
   await check('screen lock can be asked', () async => '${await canLock()}');
+  say('open web beside');
+  find<NoteViewState>()?.widget.onSide?.call(Side.web);
+  await wait(9);
   nav.pop();
   await wait(2);
 

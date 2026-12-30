@@ -6,6 +6,7 @@ for kind in iPhone iPad; do
   sim=$(xcrun simctl list devices available | grep "$kind" | head -1 | grep -oE '[0-9A-F-]{36}')
   xcrun simctl boot $sim && xcrun simctl bootstatus $sim > /dev/null
   xcrun simctl install $sim build/ios/iphonesimulator/Runner.app || exit 1
+  xcrun simctl privacy $sim grant microphone $id
   xcrun simctl launch $sim $id
   log=$(xcrun simctl get_app_container $sim $id data)/tmp/autoplay.txt
   for n in $(seq 60); do
